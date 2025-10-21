@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemática em Libras 3D</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="score">Pontos: <span id="points">0</span></div>
+        <div id="challenge"></div>
+        <div id="libras-video"></div>
+        <div id="explanation" class="hidden"></div>
+        
+        <!-- Interface de resposta -->
+        <div id="answer-interface">
+            <div id="answer-display">Sua resposta: <span id="current-answer">_</span></div>
+            
+            <!-- Teclado numérico virtual -->
+            <div id="number-pad">
+                <div class="num-row">
+                    <button class="num-btn">1</button>
+                    <button class="num-btn">2</button>
+                    <button class="num-btn">3</button>
+                </div>
+                <div class="num-row">
+                    <button class="num-btn">4</button>
+                    <button class="num-btn">5</button>
+                    <button class="num-btn">6</button>
+                </div>
+                <div class="num-row">
+                    <button class="num-btn">7</button>
+                    <button class="num-btn">8</button>
+                    <button class="num-btn">9</button>
+                </div>
+                <div class="num-row">
+                    <button class="num-btn">0</button>
+                    <button id="backspace-btn">⌫</button>
+                    <button id="submit-btn">✓</button>
+                </div>
+            </div>
+            
+            <!-- Área de gestos -->
+            <div id="gesture-area">
+                <div id="gesture-hint">Você também pode usar gestos para responder!</div>
+                <div id="gesture-feedback"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/FontLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/TextGeometry.js"></script>
+    <script src="js/adaptive.js"></script>
+    <script src="js/equation.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/libras.js"></script>
+    <script src="js/math.js"></script>
+    <script src="js/answer.js"></script>
+    <script src="js/test-video.js"></script>
+    <script>
+        // Inicializa o gerenciador de respostas quando a página carregar
+        window.addEventListener('load', () => {
+            window.answerManager = new AnswerManager();
+        });
+    </script>
+</body>
+</html>
